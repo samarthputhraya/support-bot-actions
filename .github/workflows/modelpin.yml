@@ -41,7 +41,7 @@ jobs:
           MODELPIN_WEBHOOK_SECRET: ${{ secrets.MODELPIN_WEBHOOK_SECRET }}
           MP_CODE: ${{ steps.modelpin.outputs.verdict-exit-code }}
         run: |
-          pip install "modelpin-relay==0.1.2"
+          pip install "modelpin-relay==0.2.1"
           rm -f "$RUNNER_TEMP/modelpin-outcome.txt"
           modelpin-relay publish --exit-code "$MP_CODE" --since "$MODELPIN_START" --to "$MODELPIN_CANDIDATE" --outcome-file "$RUNNER_TEMP/modelpin-outcome.txt" || echo "::warning::Modelpin's relay reported a problem; see the log above"
       - if: always()
@@ -60,6 +60,6 @@ jobs:
           MODELPIN_WEBHOOK_URL: ${{ secrets.MODELPIN_WEBHOOK_URL }}
           MODELPIN_WEBHOOK_SECRET: ${{ secrets.MODELPIN_WEBHOOK_SECRET }}
         run: |
-          pip install "modelpin==0.5.8" "modelpin-relay==0.1.2"
+          pip install "modelpin==0.5.8" "modelpin-relay==0.2.1"
           modelpin watch --scan --json > modelpin-watch.json || true
           modelpin-relay publish-watch --input modelpin-watch.json || echo "::warning::Modelpin couldn't publish this scan, so Jira won't show it; see the error above"
